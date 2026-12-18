@@ -1,16 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Babyboo Game</title>
-  </head>
-  <body>
-    <main>
-      <h1>Babyboo Game</h1> 
-      <b>Striving to give players the most exciting games!<b>
-      <img src="cover.jpg" alt="Logo" style="width:1664px;height:824px;">
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babyboo Game — cozy games for grown-ups</title>
+<meta name="description" content="Babyboo Game is a small indie studio making calm, cozy mobile games. Meet Mellow, a pet game that helps you drink less.">
+<meta property="og:title" content="Babyboo Game">
+<meta property="og:description" content="Small, calm games that leave you feeling a little better.">
+<meta property="og:image" content="cover.jpg">
+<meta name="theme-color" content="#120a24">
+<style>
+  :root {
+    --bg: #0d0820; --bg2: #160d33; --card: rgba(255, 255, 255, 0.05); --line: rgba(255, 255, 255, 0.12);
+    --text: #f4efff; --soft: #b9aed6; --pink: #ff4fd8; --violet: #8a5bff; --cyan: #5be7ff;
+    --mellow-bg: #f5efe3; --mellow-ink: #1e3a37; --mellow-gold: #b08a4a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 8, 32, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .06em; text-decoration: none; }
+  .logo svg { filter: drop-shadow(0 0 6px var(--pink)); }
+  nav { display: flex; gap: 22px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--soft); }
+  nav a:hover, nav a:focus-visible { color: var(--text); }
+
+  /* Hero */
+  .hero { position: relative; padding: 96px 0 88px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: url("cover.jpg") center / cover no-repeat; opacity: .35;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 70% at 15% 20%, rgba(255, 79, 216, .35), transparent 70%),
+      radial-gradient(50% 60% at 90% 80%, rgba(91, 231, 255, .22), transparent 70%),
+      linear-gradient(180deg, rgba(13, 8, 32, .2) 0%, var(--bg) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .eyebrow { color: var(--cyan); font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  h1 {
+    margin: 12px 0 16px; font-size: clamp(44px, 8vw, 92px); line-height: .98; font-weight: 900; letter-spacing: -.02em;
+  }
+  h1 .glow {
+    background: linear-gradient(90deg, var(--pink), var(--violet) 55%, var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255, 79, 216, .45));
+  }
+  .lead { max-width: 560px; color: var(--soft); font-size: 19px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .15s, box-shadow .15s;
+  }
+  .btn.primary { background: linear-gradient(90deg, var(--pink), var(--violet)); box-shadow: 0 8px 28px rgba(255, 79, 216, .35); }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(30px, 4.5vw, 44px); margin: 8px 0 12px; line-height: 1.1; letter-spacing: -.01em; }
+  .sub { color: var(--soft); max-width: 620px; margin: 0 0 36px; }
+
+  /* Featured game */
+  .game {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; border-radius: 28px; overflow: hidden;
+    background: var(--mellow-bg); color: var(--mellow-ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  }
+  .game .art { position: relative; min-height: 380px; background: linear-gradient(180deg, #1a2e44 0%, #2c4a52 55%, #3e6a5e 100%); }
+  .game .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .game .info { padding: 40px 40px 36px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mellow-gold); border: 1px solid rgba(176, 138, 74, .45); border-radius: 999px; padding: 4px 12px;
+  }
+  .game h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 500; font-size: 40px; margin: 14px 0 6px; }
+  .game .one { font-size: 18px; color: #4a5a55; margin: 0 0 18px; }
+  .game ul { list-style: none; padding: 0; margin: 0 0 26px; }
+  .game li { padding: 7px 0 7px 28px; position: relative; border-bottom: 1px solid rgba(30, 58, 55, .1); }
+  .game li::before {
+    content: ""; position: absolute; left: 4px; top: 15px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mellow-gold);
+  }
+  .game .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .game .btn.dark { background: var(--mellow-ink); color: #f5efe3; }
+  .game .links { font-size: 14px; color: #5b625c; }
+  .game .links a { color: var(--mellow-ink); }
+
+  /* Values */
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .value { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .value .ico {
+    width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(255, 79, 216, .25), rgba(91, 231, 255, .2));
+  }
+  .value h4 { margin: 0 0 6px; font-size: 19px; }
+  .value p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  /* Contact */
+  .contact {
+    text-align: center; border-radius: 28px; padding: 56px 24px; border: 1px solid var(--line);
+    background: radial-gradient(80% 120% at 50% 0%, rgba(138, 91, 255, .28), transparent 70%), var(--bg2);
+  }
+  .contact .sub { margin: 0 auto 26px; }
+
+  footer { padding: 36px 0 48px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+  footer a { color: var(--soft); }
+
+  @media (max-width: 860px) {
+    .game { grid-template-columns: 1fr; }
+    .game .art { min-height: 260px; }
+    .game .info { padding: 28px 22px 26px; }
+    .values { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    nav a.hide-sm { display: none; }
+    .hero { padding: 64px 0 56px; }
+    section { padding: 52px 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .float { animation: float 6s ease-in-out infinite; transform-origin: center; }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .twinkle:nth-child(2n) { animation-delay: 1.1s; }
+    .twinkle:nth-child(3n) { animation-delay: 2s; }
+    .steam { animation: steam 4s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .55; } 100% { opacity: 0; transform: translateY(-18px); } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Babyboo Game, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#ff4fd8" stroke-width="2.2" stroke-linecap="round">
+        <path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1.5h-6L12 21a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/>
+        <path d="M9.5 14.5v5M7 17h5"/><circle cx="21" cy="15.5" r=".6" fill="#ff4fd8"/><circle cx="23.5" cy="18" r=".6" fill="#ff4fd8"/>
+        <path d="M16 11V8a3 3 0 0 1 3-3h2"/>
+      </svg>
+      <span>BABYBOO</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#games">Games</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Indie game studio</div>
+      <h1><span class="glow">Babyboo</span><br>Game</h1>
+      <p class="lead">We make small, calm games that leave you feeling a little better than before you opened them. No pressure, no noise — just a cozy place to play.</p>
+      <div class="cta">
+        <a class="btn primary" href="#games">See our games</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="eyebrow">Our games</div>
+      <h2>Mellow: Drink Less Pet Game</h2>
+      <p class="sub">Our first game, coming to Google Play.</p>
+
+      <article class="game" aria-labelledby="mellow-title">
+        <div class="art" role="img" aria-label="Mo the capybara relaxing in a hot spring under the night sky">
+          <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#fff6d8">
+              <circle class="twinkle" cx="60" cy="50" r="2"/><circle class="twinkle" cx="140" cy="90" r="1.6"/>
+              <circle class="twinkle" cx="250" cy="40" r="2.2"/><circle class="twinkle" cx="330" cy="80" r="1.5"/>
+              <circle class="twinkle" cx="460" cy="55" r="2"/><circle class="twinkle" cx="400" cy="130" r="1.4"/>
+              <circle class="twinkle" cx="95" cy="150" r="1.4"/>
+            </g>
+            <circle cx="420" cy="95" r="34" fill="#f3e2b0" opacity=".95"/>
+            <circle cx="434" cy="86" r="30" fill="#1a2e44"/>
+            <path d="M0 250 Q90 190 180 230 T360 215 T520 230 V400 H0z" fill="#243f45"/>
+            <path d="M0 290 Q120 250 260 280 T520 275 V400 H0z" fill="#2f5550"/>
+            <ellipse cx="260" cy="320" rx="190" ry="46" fill="#7fb7b0"/>
+            <ellipse cx="260" cy="316" rx="172" ry="36" fill="#9fd0c6"/>
+            <g class="float">
+              <ellipse cx="262" cy="292" rx="78" ry="48" fill="#a8774d"/>
+              <ellipse cx="208" cy="262" rx="46" ry="38" fill="#b9875a"/>
+              <ellipse cx="176" cy="268" rx="20" ry="16" fill="#8f6440"/>
+              <ellipse cx="172" cy="263" rx="5" ry="3.5" fill="#3a2a1d"/>
+              <path d="M200 252 q8 5 16 0" stroke="#3a2a1d" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="232" cy="230" rx="9" ry="7" fill="#8f6440"/>
+              <ellipse cx="214" cy="276" rx="8" ry="5" fill="#d9a07a" opacity=".55"/>
+              <g transform="translate(206 222)">
+                <ellipse cx="0" cy="0" rx="16" ry="8" fill="#e98b6b"/>
+                <circle cx="0" cy="-4" r="4" fill="#f4c46a"/>
+              </g>
+            </g>
+            <ellipse cx="260" cy="318" rx="172" ry="10" fill="#9fd0c6" opacity=".8"/>
+            <g fill="none" stroke="#e8f4f1" stroke-width="4" stroke-linecap="round" opacity=".5">
+              <path class="steam" d="M150 300 q-10 -14 0 -28 q10 -14 0 -28"/>
+              <path class="steam" style="animation-delay:1.3s" d="M340 300 q-10 -14 0 -28 q10 -14 0 -28"/>
+              <path class="steam" style="animation-delay:2.4s" d="M390 310 q-8 -12 0 -24 q8 -12 0 -24"/>
+            </g>
+            <g fill="#3e6a5e">
+              <ellipse cx="70" cy="330" rx="40" ry="14"/><ellipse cx="470" cy="335" rx="46" ry="15"/>
+            </g>
+          </svg>
+        </div>
+        <div class="info">
+          <span class="tag">Coming soon · Android</span>
+          <h3 id="mellow-title">Mellow</h3>
+          <p class="one">Drink less with Mo, a cozy capybara. Honest check-ins, no guilt, no lectures.</p>
+          <ul>
+            <li>Check in for two minutes each evening and watch the valley grow.</li>
+            <li>Honesty is never punished: you keep your streak and a happy capybara.</li>
+            <li>A hard moment? Breathe with Mo, or play one of five calm mini-games.</li>
+            <li>Private by design: your logs stay on your phone. No account.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn dark" href="#contact">Get notified at launch</a>
+            <span class="links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">What we care about</div>
+      <h2>Games that are kind to you</h2>
+      <p class="sub">Every Babyboo game is built around three promises.</p>
+      <div class="values">
+        <div class="value">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4efff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          </div>
+          <h4>Calm by design</h4>
+          <p>No timers that nag, no loud pop-ups. Short sessions that fit into a quiet evening.</p>
+        </div>
+        <div class="value">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4efff" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h4>Private first</h4>
+          <p>What you do in our games stays on your phone. We never sell your data.</p>
+        </div>
+        <div class="value">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f4efff" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h4>Honest pricing</h4>
+          <p>Clear prices and dates before any charge, and a reminder before a trial ends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="eyebrow">Say hello</div>
+        <h2>Questions, feedback or support</h2>
+        <p class="sub">We read every message and usually reply within two working days.</p>
+        <a class="btn primary" href="mailto:hainc25@gmail.com">Email support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Babyboo Game. All rights reserved.</span>
+    <span><a href="terms.html">Mellow Terms</a> · <a href="privacy.html">Mellow Privacy</a> · Google Play is a trademark of Google LLC.</span>
+  </div>
+</footer>
+</body>
 </html>
